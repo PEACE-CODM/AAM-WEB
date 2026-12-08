@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAM Restaurant — Pure Vegetarian Multi-Cuisine Dining | Delhi NCR</title>
+  <meta name="description" content="AAM Restaurant is a pure vegetarian multi-cuisine dining destination in Delhi NCR offering North Indian, Chinese, Continental, and dedicated Jain culinary creations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#FFF0CA', elevated: '#F5E4B8', deep: '#EAD5A0' },
+            olive: { DEFAULT: '#0E1201', charcoal: '#3A3E28', soft: '#1A2005' },
+            saffron: { DEFAULT: '#B85D19', light: '#D4752C' }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          transitionTimingFunction: { 'editorial': 'cubic-bezier(0.16, 1, 0.3, 1)' }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="selection:bg-olive selection:text-cream">
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+
+  <header id="siteHeader" class="site-header fixed top-0 left-0 right-0 z-50 py-5 px-5 sm:px-8 lg:px-14">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+      <a href="#top" class="group flex items-baseline gap-3 focus:outline-none" data-cursor="hover">
+        <span class="font-serif text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-olive leading-none">AAM</span>
+        <span class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-olive-charcoal border border-olive/20 rounded-full px-2.5 py-0.5 bg-cream-elevated/60">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-700 inline-block"></span>
+          Pure Vegetarian
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-10 text-xs uppercase tracking-[0.14em] font-medium text-olive-charcoal" aria-label="Primary Navigation">
+        <a href="#philosophy" class="hover:text-olive transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-olive hover:after:w-full after:transition-all after:duration-300" data-cursor="hover">Philosophy</a>
+        <a href="#cuisines" class="hover:text-olive transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-olive hover:after:w-full after:transition-all after:duration-300" data-cursor="hover">Cuisines</a>
+        <a href="#experience" class="hover:text-olive transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-olive hover:after:w-full after:transition-all after:duration-300" data-cursor="hover">Experience</a>
+        <a href="#outlets" class="hover:text-olive transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-olive hover:after:w-full after:transition-all after:duration-300" data-cursor="hover">Outlets</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+9185959xxxxx" class="hidden md:inline-flex items-center gap-2 text-xs uppercase tracking-[0.12em] font-medium text-olive-charcoal hover:text-olive px-3 py-2 transition-colors" data-cursor="hover">
+          <span>+91 85959xxxxx</span>
+        </a>
+        <button type="button" onclick="openReserveModal()" class="magnetic-btn inline-flex items-center gap-2.5 bg-olive text-cream hover:bg-saffron transition-colors duration-500 rounded-full px-5 sm:px-6 py-2.5 sm:py-3 text-xs font-medium uppercase tracking-[0.14em] shadow-sm" data-cursor="hover">
+          <span>Reserve Table</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 13L13 3M13 3H5M13 3V11" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-olive/20 text-olive hover:bg-olive hover:text-cream transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 8h16M4 16h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawer" class="fixed inset-0 z-[60] bg-olive text-cream flex flex-col justify-between p-6 sm:p-10 translate-y-[-100%] transition-transform duration-700 ease-editorial pointer-events-none">
+    <div class="flex items-center justify-between border-b border-cream/15 pb-5">
+      <div class="flex items-baseline gap-3">
+        <span class="font-serif text-3xl font-medium tracking-[-0.03em] text-cream">AAM</span>
+        <span class="text-[10px] uppercase tracking-[0.16em] text-cream/70">Pure Vegetarian</span>
+      </div>
+      <button id="closeMobileMenuBtn" type="button" aria-label="Close Navigation Menu" class="w-10 h-10 rounded-full border border-cream/25 flex items-center justify-center text-cream hover:bg-cream hover:text-olive transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex flex-col gap-5 my-auto py-8">
+      <a href="#philosophy" class="mobile-nav-link font-serif text-4xl sm:text-5xl font-light tracking-[-0.02em] hover:italic transition-all">01. Philosophy</a>
+      <a href="#cuisines" class="mobile-nav-link font-serif text-4xl sm:text-5xl font-light tracking-[-0.02em] hover:italic transition-all">02. Multi-Cuisine Menu</a>
+      <a href="#experience" class="mobile-nav-link font-serif text-4xl sm:text-5xl font-light tracking-[-0.02em] hover:italic transition-all">03. Dining Experience</a>
+      <a href="#outlets" class="mobile-nav-link font-serif text-4xl sm:text-5xl font-light tracking-[-0.02em] hover:italic transition-all">04. Delhi NCR Outlets</a>
+    </nav>
+
+    <div class="border-t border-cream/15 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-cream/75">
+      <div>
+        <p class="uppercase tracking-[0.14em] text-cream mb-1">Paschim Vihar Flagship</p>
+        <p>G6, Block G, Pushkar Enclave, Delhi – 110063 · 12 PM – 11:30 PM</p>
+      </div>
+      <button onclick="closeMobileDrawer(); openReserveModal();" class="w-full sm:w-auto bg-cream text-olive font-medium uppercase tracking-[0.14em] px-6 py-3.5 rounded-full text-center">
+        Book a Table
+      </button>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="pt-28 sm:pt-36 lg:pt-40 pb-16 sm:pb-24 px-5 sm:px-8 lg:px-14">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="line-mask mb-6 sm:mb-8">
+          <div class="line-inner delay-100 flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-2 rounded-full border border-olive/15 bg-cream-elevated px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] font-medium text-olive-charcoal">
+              <span class="w-2 h-2 rounded-full bg-saffron animate-pulse"></span>
+              Open Daily · 12:00 PM – 11:30 PM
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-olive/15 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] font-medium text-olive-charcoal">
+              ★ 4.7 Google Rated (776+ Reviews) · Paschim Vihar &amp; Delhi NCR
+            </span>
+          </div>
+        </div>
+
+        <h1 class="font-serif font-light text-olive text-[clamp(2.85rem,7.2vw,6.8rem)] leading-[0.96] tracking-[-0.03em] max-w-6xl mb-8 sm:mb-12">
+          <span class="line-mask">
+            <span class="line-inner delay-200">Pure Vegetarian Dining,</span>
+          </span>
+          <span class="line-mask">
+            <span class="line-inner delay-300">Crafted for <em class="italic font-normal text-saffron">Togetherness.</em></span>
+          </span>
+        </h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12 sm:mb-16">
+          <div class="lg:col-span-6 line-mask">
+            <p class="line-inner delay-400 text-base sm:text-lg text-olive-charcoal leading-[1.68] max-w-xl font-normal">
+              A warm architectural sanctuary in Delhi NCR where timeless North Indian flavours meet vibrant Pan-Asian and Continental artistry—prepared 100% pure vegetarian with dedicated Jain kitchen mindfulness.
+            </p>
+          </div>
+          <div class="lg:col-span-6 flex flex-wrap items-center lg:justify-end gap-4 line-mask">
+            <div class="line-inner delay-500 flex flex-wrap items-center gap-3 sm:gap-4">
+              <button type="button" onclick="openReserveModal()" class="inline-flex items-center gap-3 bg-olive text-cream hover:bg-saffron transition-colors duration-500 rounded-full px-7 py-4 text-xs font-medium uppercase tracking-[0.14em]" data-cursor="hover">
+                <span>Reserve Your Table</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <a href="#cuisines" class="inline-flex items-center gap-2 border border-olive/25 hover:border-olive bg-transparent hover:bg-cream-elevated text-olive transition-all duration-300 rounded-full px-7 py-4 text-xs font-medium uppercase tracking-[0.14em]" data-cursor="hover">
+                Explore Menu
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden bg-olive aspect-[16/10] sm:aspect-[16/8.5] lg:aspect-[16/7.6] shadow-[0_24px_60px_-15px_rgba(14,18,1,0.18)] border border-olive/10">
+          <img
+            id="heroParallaxImg"
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85"
+            onerror="this.onerror=null;this.src='https://placehold.co/1800x900/0E1201/FFF0CA?text=AAM+Restaurant+Delhi+NCR';"
+            alt="Warm architectural dining room at AAM Pure Vegetarian Restaurant Delhi NCR"
+            class="w-full h-full object-cover editorial-photo scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-olive/70 via-olive/15 to-transparent"></div>
+          <div class="absolute bottom-0 inset-x-0 p-5 sm:p-8 lg:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-cream">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-cream/75 mb-1">Flagship Dining Room</p>
+              <p class="font-serif text-2xl sm:text-3xl font-light tracking-[-0.02em]">Pushkar Enclave, Paschim Vihar · New Delhi</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em]">
+              <span class="px-3 py-1.5 rounded-full bg-cream/15 backdrop-blur-md border border-cream/20">North Indian</span>
+              <span class="px-3 py-1.5 rounded-full bg-cream/15 backdrop-blur-md border border-cream/20">Pan-Asian</span>
+              <span class="px-3 py-1.5 rounded-full bg-cream/15 backdrop-blur-md border border-cream/20">Continental</span>
+              <span class="px-3 py-1.5 rounded-full bg-saffron/90 text-cream border border-cream/20">Jain Options</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy" class="py-20 sm:py-28 lg:py-36 px-5 sm:px-8 lg:px-14 border-t border-olive/15">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex items-center justify-between mb-8 sm:mb-12">
+          <span class="text-[11px] uppercase tracking-[0.16em] font-medium text-olive-charcoal">01 — Culinary Philosophy</span>
+          <span class="text-[11px] uppercase tracking-[0.16em] font-medium text-olive-charcoal">100% Pure Vegetarian</span>
+        </div>
+
+        <h2 id="scrubHeadline" class="font-serif font-light text-[clamp(2.1rem,4.6vw,4.35rem)] leading-[1.08] tracking-[-0.025em] text-olive mb-16 sm:mb-24 max-w-6xl">
+          Rooted in Indian hospitality and fresh seasonal produce, AAM brings families, friends, and celebrations together over soulful vegetarian cuisine crafted without compromise.
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-5 reveal-up">
+            <div class="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-cream-elevated border border-olive/15">
+              <img
+                src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x1125/F5E4B8/0E1201?text=Pure+Vegetarian+Craft';"
+                alt="Artisanal Indian Vegetarian Platter at AAM Restaurant"
+                class="w-full h-full object-cover editorial-photo"
+              />
+              <div class="absolute top-4 left-4 bg-cream/90 backdrop-blur-md text-olive px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.14em] font-medium">
+                Dedicated Jain Kitchen
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-10 reveal-up">
+            <p class="text-lg sm:text-xl text-olive leading-[1.65] font-normal max-w-2xl">
+              From slow-simmered Dal Makhani and smoky Tandoori platters to crisp Asian dim sum and handcrafted mocktails, every plate reflects unhurried preparation and authentic flavour.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-olive/15">
+              <div class="p-6 rounded-2xl bg-cream-elevated/70 border border-olive/10">
+                <span class="text-xs uppercase tracking-[0.14em] text-saffron font-semibold block mb-2">01 / Pure &amp; Mindful</span>
+                <h3 class="font-serif text-2xl font-medium text-olive mb-2">100% Vegetarian &amp; Jain</h3>
+                <p class="text-sm text-olive-charcoal leading-[1.65]">
+                  Thoughtfully curated Jain preparations cooked without root vegetables, adhering to strict purity and separate utensil standards.
+                </p>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-cream-elevated/70 border border-olive/10">
+                <span class="text-xs uppercase tracking-[0.14em] text-saffron font-semibold block mb-2">02 / Multi-Cuisine</span>
+                <h3 class="font-serif text-2xl font-medium text-olive mb-2">Three Culinary Worlds</h3>
+                <p class="text-sm text-olive-charcoal leading-[1.65]">
+                  Whether craving classic North Indian gravies, wok-tossed Chinese specialties, or Continental comfort, every palate finds a favourite.
+                </p>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-cream-elevated/70 border border-olive/10">
+                <span class="text-xs uppercase tracking-[0.14em] text-saffron font-semibold block mb-2">03 / Family Sanctuary</span>
+                <h3 class="font-serif text-2xl font-medium text-olive mb-2">Warmth for Every Occasion</h3>
+                <p class="text-sm text-olive-charcoal leading-[1.65]">
+                  Spacious seating and attentive service tailored for multi-generational family dinners, birthdays, anniversaries, and corporate lunches.
+                </p>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-cream-elevated/70 border border-olive/10">
+                <span class="text-xs uppercase tracking-[0.14em] text-saffron font-semibold block mb-2">04 / Delhi NCR Presence</span>
+                <h3 class="font-serif text-2xl font-medium text-olive mb-2">18+ Neighbourhood Outlets</h3>
+                <p class="text-sm text-olive-charcoal leading-[1.65]">
+                  Led by our flagship in Paschim Vihar and Anand Vihar, serving dine-in, takeaway, and doorstep delivery across Delhi NCR.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="relative bg-olive text-cream">
+      <div id="tunnelContainer" class="relative h-[200vh] sm:h-[230vh]">
+        <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
+          <div class="absolute inset-0 flex flex-col justify-between p-6 sm:p-10 lg:p-14 z-10 pointer-events-none">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-cream/70">
+              <span>02 — The AAM Atmosphere</span>
+              <span>Dine-In · Celebrations · Hospitality</span>
+            </div>
+
+            <div class="text-center max-w-3xl mx-auto my-auto">
+              <p id="tunnelKicker" class="text-xs uppercase tracking-[0.18em] text-saffron-light mb-3 transition-opacity duration-300">
+                Architectural Warmth &amp; Culinary Theatre
+              </p>
+              <h2 id="tunnelTitle" class="font-serif font-light text-4xl sm:text-6xl lg:text-7xl leading-[0.98] tracking-[-0.03em] text-cream drop-shadow-md">
+                Designed for Unhurried Conversations
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-cream/80 border-t border-cream/15 pt-4">
+              <span>Approx. ₹1,500 – ₹1,800 for two</span>
+              <span class="uppercase tracking-[0.14em]">Scroll to immerse ↓</span>
+            </div>
+          </div>
+
+          <div id="tunnelFrame" class="relative overflow-hidden shadow-2xl border border-cream/20 will-change-transform" style="width: 64%; height: 54%; border-radius: 24px;">
+            <img
+              src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=2000&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/1800x1100/0E1201/FFF0CA?text=AAM+Ambience';"
+              alt="Evening ambience and warm table setting at AAM Restaurant"
+              class="w-full h-full object-cover editorial-photo"
+            />
+            <div class="absolute inset-0 bg-olive/45"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cuisines" class="py-20 sm:py-28 lg:py-36 px-5 sm:px-8 lg:px-14 bg-cream">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 sm:mb-16">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.16em] font-medium text-olive-charcoal block mb-3">03 — Curated Menu</span>
+            <h2 class="font-serif font-light text-4xl sm:text-6xl lg:text-7xl leading-[0.98] tracking-[-0.03em] text-olive">
+              Signature <em class="italic font-normal text-saffron">Vegetarian</em> Creations
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <button id="jainFilterBtn" type="button" aria-pressed="false" onclick="toggleJainFilter()" class="inline-flex items-center gap-3 px-5 py-3 rounded-full border border-olive/25 bg-cream-elevated hover:border-olive transition-all text-xs uppercase tracking-[0.14em] font-medium text-olive" data-cursor="hover">
+              <span id="jainIndicator" class="w-3 h-3 rounded-full border border-olive/40 bg-transparent transition-colors"></span>
+              <span>Jain-Friendly Only</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pb-8 mb-10 border-b border-olive/15" role="tablist" aria-label="Menu Categories">
+          <button type="button" data-category="all" class="menu-tab active px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-medium bg-olive text-cream transition-all" data-cursor="hover">
+            All Signatures
+          </button>
+          <button type="button" data-category="north-indian" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-medium bg-cream-elevated text-olive-charcoal hover:text-olive transition-all" data-cursor="hover">
+            North Indian
+          </button>
+          <button type="button" data-category="asian" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-medium bg-cream-elevated text-olive-charcoal hover:text-olive transition-all" data-cursor="hover">
+            Chinese &amp; Asian
+          </button>
+          <button type="button" data-category="starters" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-medium bg-cream-elevated text-olive-charcoal hover:text-olive transition-all" data-cursor="hover">
+            Tandoori &amp; Starters
+          </button>
+          <button type="button" data-category="beverages" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-medium bg-cream-elevated text-olive-charcoal hover:text-olive transition-all" data-cursor="hover">
+            Beverages &amp; Desserts
+          </button>
+        </div>
+
+        <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10"></div>
+
+        <div class="mt-14 pt-8 border-t border-olive/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <p class="text-sm text-olive-charcoal">
+            All dishes are 100% pure vegetarian. Ask your server for custom Jain, no-onion-no-garlic, or celebration platter pairings.
+          </p>
+          <button type="button" onclick="openReserveModal()" class="inline-flex items-center gap-2.5 bg-olive text-cream hover:bg-saffron transition-colors duration-300 rounded-full px-6 py-3.5 text-xs font-medium uppercase tracking-[0.14em]" data-cursor="hover">
+            <span>Book Dining Experience</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee-wrapper py-12 sm:py-16 bg-olive text-cream overflow-hidden border-y border-cream/15 select-none" aria-label="Culinary Highlights">
+      <div class="marquee-track-left mb-3 sm:mb-4">
+        <div class="flex items-center gap-8 pr-8 font-serif text-4xl sm:text-6xl font-light tracking-[-0.02em] uppercase">
+          <span>Pure Vegetarian</span>
+          <span class="text-saffron-light text-2xl">✦</span>
+          <span class="italic">Dedicated Jain Menu</span>
+          <span class="text-saffron-light text-2xl">✦</span>
+          <span>North Indian Classics</span>
+          <span class="text-saffron-light text-2xl">✦</span>
+          <span class="italic">Pan-Asian Wok</span>
+          <span class="text-saffron-light text-2xl">✦</span>
+          <span>Pure Vegetarian</span>
+          <span class="text-saffron-light text-2xl">✦</span>
+          <span class="italic">Dedicated Jain Menu</span>
+          <span class="text-saffron-light text-2xl">✦</span>
+          <span>North Indian Classics</span>
+          <span class="text-saffron-light text-2xl">✦</span>
+          <span class="italic">Pan-Asian Wok</span>
+          <span class="text-saffron-light text-2xl">✦</span>
+        </div>
+      </div>
+
+      <div class="marquee-track-right">
+        <div class="flex items-center gap-8 pr-8 font-serif text-3xl sm:text-5xl font-light tracking-[-0.02em] text-cream/75 uppercase">
+          <span class="italic">Family Celebrations</span>
+          <span class="text-saffron-light text-xl">●</span>
+          <span>Paschim Vihar Flagship</span>
+          <span class="text-saffron-light text-xl">●</span>
+          <span class="italic">18+ Delhi NCR Outlets</span>
+          <span class="text-saffron-light text-xl">●</span>
+          <span>Dine-In · Takeaway · Delivery</span>
+          <span class="text-saffron-light text-xl">●</span>
+          <span class="italic">Family Celebrations</span>
+          <span class="text-saffron-light text-xl">●</span>
+          <span>Paschim Vihar Flagship</span>
+          <span class="text-saffron-light text-xl">●</span>
+          <span class="italic">18+ Delhi NCR Outlets</span>
+          <span class="text-saffron-light text-xl">●</span>
+          <span>Dine-In · Takeaway · Delivery</span>
+          <span class="text-saffron-light text-xl">●</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="outlets" class="py-20 sm:py-28 lg:py-36 px-5 sm:px-8 lg:px-14 bg-cream">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div class="lg:col-span-5 space-y-6 reveal-up">
+            <span class="text-[11px] uppercase tracking-[0.16em] font-medium text-olive-charcoal block">04 — Visit Us</span>
+            <h2 class="font-serif font-light text-4xl sm:text-6xl leading-[0.98] tracking-[-0.03em] text-olive">
+              Across Delhi NCR, <em class="italic font-normal text-saffron">Close to Home.</em>
+            </h2>
+            <p class="text-base text-olive-charcoal leading-[1.68]">
+              Experience AAM's signature hospitality at our Paschim Vihar flagship or any of our 18+ neighbourhood dining destinations across Delhi and Faridabad.
+            </p>
+
+            <div class="p-7 rounded-2xl bg-cream-elevated border border-olive/15 space-y-5">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.14em] text-saffron font-semibold">Flagship Destination</span>
+                  <h3 class="font-serif text-3xl font-medium text-olive mt-1">AAM, Paschim Vihar</h3>
+                </div>
+                <span class="inline-flex items-center gap-1 bg-olive text-cream text-xs font-medium px-3 py-1 rounded-full">
+                  ★ 4.7 <span class="text-cream/70">(776)</span>
+                </span>
+              </div>
+
+              <div class="space-y-2.5 text-sm text-olive-charcoal border-t border-olive/10 pt-4">
+                <p><strong class="text-olive font-medium">Address:</strong> G6, Block G, Pushkar Enclave, Paschim Vihar, Delhi – 110063, India</p>
+                <p><strong class="text-olive font-medium">Hours:</strong> Open Daily, 12:00 PM – 11:30 PM</p>
+                <p><strong class="text-olive font-medium">Dining Cost:</strong> ₹1,500 – ₹1,800 for two (approx.)</p>
+                <p><strong class="text-olive font-medium">Services:</strong> Dine-in · Takeaway · Online Delivery · Swiggy Dineout &amp; District Offers</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="tel:+9185959xxxxx" class="inline-flex items-center gap-2 bg-olive text-cream hover:bg-saffron transition-colors rounded-full px-5 py-3 text-xs uppercase tracking-[0.14em] font-medium" data-cursor="hover">
+                  Call +91 85959xxxxx
+                </a>
+                <a href="https://maps.google.com/?q=AAM+Restaurant+G6+Block+G+Pushkar+Enclave+Paschim+Vihar+Delhi+110063" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-olive/25 hover:border-olive text-olive rounded-full px-5 py-3 text-xs uppercase tracking-[0.14em] font-medium transition-colors" data-cursor="hover">
+                  Google Maps ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal-up">
+            <div class="border-t border-olive/20 divide-y divide-olive/20" id="editorialAccordion">
+              <div class="accordion-item open py-6 sm:py-8">
+                <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left" data-cursor="hover">
+                  <div>
+                    <span class="text-[11px] uppercase tracking-[0.14em] text-saffron block mb-1">West Delhi Flagship</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-normal text-olive">Paschim Vihar — Pushkar Enclave</h3>
+                  </div>
+                  <span class="accordion-icon w-10 h-10 rounded-full border border-olive/20 flex items-center justify-center text-olive shrink-0 text-xl font-light">+</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="pt-4 pr-4 text-sm sm:text-base text-olive-charcoal leading-[1.68] space-y-3">
+                      <p>
+                        Located at G6, Block G, Pushkar Enclave, Paschim Vihar, our flagship dining room features plush family booth seating, warm ambient lighting, and full table service for lunch and dinner.
+                      </p>
+                      <p class="text-xs uppercase tracking-[0.12em] text-olive font-medium">
+                        Direct Desk: +91 85959xxxxx · Valet &amp; Nearby Parking Available
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item py-6 sm:py-8">
+                <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left" data-cursor="hover">
+                  <div>
+                    <span class="text-[11px] uppercase tracking-[0.14em] text-saffron block mb-1">East Delhi Hub</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-normal text-olive">Anand Vihar &amp; Karkardooma</h3>
+                  </div>
+                  <span class="accordion-icon w-10 h-10 rounded-full border border-olive/20 flex items-center justify-center text-olive shrink-0 text-xl font-light">+</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="pt-4 pr-4 text-sm sm:text-base text-olive-charcoal leading-[1.68] space-y-3">
+                      <p>
+                        Serving East Delhi families and shoppers with our complete pure vegetarian North Indian, Chinese, and Continental menu, including festive group dining packages and express takeaway.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item py-6 sm:py-8">
+                <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left" data-cursor="hover">
+                  <div>
+                    <span class="text-[11px] uppercase tracking-[0.14em] text-saffron block mb-1">18+ Locations</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-normal text-olive">Delhi NCR &amp; Faridabad Network</h3>
+                  </div>
+                  <span class="accordion-icon w-10 h-10 rounded-full border border-olive/20 flex items-center justify-center text-olive shrink-0 text-xl font-light">+</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="pt-4 pr-4 text-sm sm:text-base text-olive-charcoal leading-[1.68] space-y-3">
+                      <p>
+                        With over 18 outlets across Delhi and Faridabad, AAM ensures consistent vegetarian culinary quality whether you dine in with family or order online via Swiggy, Zomato, or District.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item py-6 sm:py-8">
+                <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 text-left" data-cursor="hover">
+                  <div>
+                    <span class="text-[11px] uppercase tracking-[0.14em] text-saffron block mb-1">Private Gatherings</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-normal text-olive">Birthdays, Anniversaries &amp; Group Dining</h3>
+                  </div>
+                  <span class="accordion-icon w-10 h-10 rounded-full border border-olive/20 flex items-center justify-center text-olive shrink-0 text-xl font-light">+</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="accordion-inner">
+                    <div class="pt-4 pr-4 text-sm sm:text-base text-olive-charcoal leading-[1.68] space-y-3">
+                      <p>
+                        Planning a family milestone, kitty party, or corporate lunch? Reserve long-table arrangements with customized pure vegetarian and Jain set menus.
+                      </p>
+                      <button type="button" onclick="openReserveModal()" class="text-xs uppercase tracking-[0.14em] font-semibold text-saffron underline underline-offset-4">
+                        Inquire for Group Booking →
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-olive text-cream pt-20 sm:pt-28 pb-10 px-5 sm:px-8 lg:px-14 border-t border-cream/15">
+    <div class="max-w-[1440px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 sm:pb-24 border-b border-cream/15">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-cream/70 border border-cream/20 rounded-full px-3 py-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            100% Pure Vegetarian Multi-Cuisine
+          </div>
+          <h3 class="font-serif text-3xl sm:text-4xl font-light leading-[1.1] text-cream max-w-md">
+            Tradition, warmth, and soulful vegetarian dining across Delhi NCR.
+          </h3>
+          <div class="pt-2">
+            <button type="button" onclick="openReserveModal()" class="inline-flex items-center gap-3 bg-cream text-olive hover:bg-saffron hover:text-cream transition-colors duration-300 rounded-full px-7 py-3.5 text-xs font-medium uppercase tracking-[0.14em]" data-cursor="hover">
+              <span>Reserve a Table</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-4">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-cream/55">Navigation</p>
+          <ul class="space-y-3 text-sm text-cream/85">
+            <li><a href="#philosophy" class="hover:text-saffron-light transition-colors">Culinary Philosophy</a></li>
+            <li><a href="#cuisines" class="hover:text-saffron-light transition-colors">Signature Menu</a></li>
+            <li><a href="#experience" class="hover:text-saffron-light transition-colors">Dining Atmosphere</a></li>
+            <li><a href="#outlets" class="hover:text-saffron-light transition-colors">Delhi NCR Outlets</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-cream/55">Paschim Vihar Flagship</p>
+          <p class="text-sm text-cream/85 leading-[1.7]">
+            G6, Block G, Pushkar Enclave,<br />
+            Paschim Vihar, Delhi – 110063, India
+          </p>
+          <p class="text-sm text-cream/85">Open Daily: 12:00 PM – 11:30 PM</p>
+          <div class="pt-1 flex flex-wrap gap-4 text-xs uppercase tracking-[0.14em]">
+            <a href="tel:+9185959xxxxx" class="text-saffron-light hover:underline">+91 85959xxxxx</a>
+            <a href="#cuisines" class="text-cream/80 hover:text-cream">Explore Menu →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-8 sm:py-10 overflow-hidden select-none">
+        <p class="font-serif font-light text-[22vw] lg:text-[17vw] leading-[0.82] tracking-[-0.04em] text-cream/95 text-center">
+          AAM
+        </p>
+      </div>
+
+      <div class="pt-6 border-t border-cream/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60">
+        <p>© <span id="currentYear"></span> AAM Restaurant Concept. Student Project Showcase · Non-Commercial Academic Demo.</p>
+        <p>North Indian · Chinese &amp; Asian · Continental · Dedicated Jain Kitchen</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 sm:p-6 bg-olive/75 backdrop-blur-md">
+    <div class="relative w-full max-w-xl rounded-3xl bg-cream text-olive border border-olive/20 shadow-2xl p-6 sm:p-10 max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="closeReserveModal()" aria-label="Close Reservation Modal" class="absolute top-5 right-5 w-10 h-10 rounded-full border border-olive/20 flex items-center justify-center text-olive hover:bg-olive hover:text-cream transition-colors">
+        ✕
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.16em] text-saffron font-semibold block mb-2">Table Reservation</span>
+      <h3 id="modalTitle" class="font-serif text-3xl sm:text-4xl font-light tracking-[-0.02em] text-olive mb-2">
+        Reserve Your Table at AAM
+      </h3>
+      <p class="text-sm text-olive-charcoal mb-6">
+        Open daily 12:00 PM – 11:30 PM · Instant confirmation via WhatsApp or direct restaurant desk.
+      </p>
+
+      <form id="reservationForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="guestName" class="block text-[11px] uppercase tracking-[0.14em] font-medium text-olive-charcoal mb-1.5">Full Name *</label>
+            <input id="guestName" type="text" required placeholder="e.g., Aarav Sharma" class="w-full rounded-xl bg-cream-elevated border border-olive/20 px-4 py-3 text-sm text-olive focus:outline-none focus:border-olive" />
+          </div>
+          <div>
+            <label for="guestPhone" class="block text-[11px] uppercase tracking-[0.14em] font-medium text-olive-charcoal mb-1.5">Phone Number *</label>
+            <input id="guestPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full rounded-xl bg-cream-elevated border border-olive/20 px-4 py-3 text-sm text-olive focus:outline-none focus:border-olive" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="outletSelect" class="block text-[11px] uppercase tracking-[0.14em] font-medium text-olive-charcoal mb-1.5">Outlet</label>
+            <select id="outletSelect" class="w-full rounded-xl bg-cream-elevated border border-olive/20 px-3.5 py-3 text-sm text-olive focus:outline-none focus:border-olive">
+              <option value="Paschim Vihar (Pushkar Enclave)">Paschim Vihar</option>
+              <option value="Anand Vihar">Anand Vihar</option>
+              <option value="Karkardooma">Karkardooma</option>
+              <option value="Faridabad">Faridabad</option>
+            </select>
+          </div>
+          <div>
+            <label for="bookingDate" class="block text-[11px] uppercase tracking-[0.14em] font-medium text-olive-charcoal mb-1.5">Date *</label>
+            <input id="bookingDate" type="date" required class="w-full rounded-xl bg-cream-elevated border border-olive/20 px-3.5 py-3 text-sm text-olive focus:outline-none focus:border-olive" />
+          </div>
+          <div>
+            <label for="bookingTime" class="block text-[11px] uppercase tracking-[0.14em] font-medium text-olive-charcoal mb-1.5">Time Slot</label>
+            <select id="bookingTime" class="w-full rounded-xl bg-cream-elevated border border-olive/20 px-3.5 py-3 text-sm text-olive focus:outline-none focus:border-olive">
+              <option value="1:00 PM (Lunch)">1:00 PM (Lunch)</option>
+              <option value="2:30 PM (Lunch)">2:30 PM (Lunch)</option>
+              <option value="7:30 PM (Dinner)" selected>7:30 PM (Dinner)</option>
+              <option value="8:30 PM (Dinner)">8:30 PM (Dinner)</option>
+              <option value="9:30 PM (Dinner)">9:30 PM (Dinner)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center pt-1">
+          <div>
+            <label for="guestCount" class="block text-[11px] uppercase tracking-[0.14em] font-medium text-olive-charcoal mb-1.5">Guests</label>
+            <select id="guestCount" class="w-full rounded-xl bg-cream-elevated border border-olive/20 px-4 py-3 text-sm text-olive focus:outline-none focus:border-olive">
+              <option value="2 Guests">2 Guests</option>
+              <option value="4 Guests" selected>4 Guests</option>
+              <option value="6 Guests">6 Guests</option>
+              <option value="8+ Family Celebration">8+ Family Celebration</option>
+            </select>
+          </div>
+
+          <label class="flex items-center gap-3 p-3.5 rounded-xl bg-cream-elevated border border-olive/15 cursor-pointer mt-2 sm:mt-5">
+            <input id="jainPref" type="checkbox" class="w-4 h-4 accent-[#0E1201] rounded" />
+            <span class="text-xs font-medium text-olive">Request Jain Menu Assistance</span>
+          </label>
+        </div>
+
+        <div id="bookingFeedback" class="hidden rounded-2xl bg-olive text-cream p-4 text-sm space-y-2">
+          <p class="font-medium text-saffron-light">✓ Reservation Request Prepared</p>
+          <p id="bookingSummaryText" class="text-xs text-cream/90 leading-relaxed"></p>
+        </div>
+
+        <div class="pt-3 flex flex-col sm:flex-row gap-3">
+          <button type="submit" class="flex-1 bg-olive text-cream hover:bg-saffron transition-colors rounded-full py-3.5 px-6 text-xs uppercase tracking-[0.14em] font-medium">
+            Confirm &amp; Send via WhatsApp
+          </button>
+          <a href="tel:+9185959xxxxx" class="inline-flex items-center justify-center border border-olive/25 hover:border-olive rounded-full py-3.5 px-6 text-xs uppercase tracking-[0.14em] font-medium text-olive">
+            Call Desk
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
